@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useLocation } from "wouter";
 import { insertDentalOrderSchema, type InsertDentalOrder, type DentalOrder } from "@shared/schema";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
@@ -11,12 +12,13 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 import { useToast } from "@/hooks/use-toast";
 import ToothSelection from "@/components/tooth-selection";
 import ToothConfiguration from "@/components/tooth-configuration";
-import { User, Utensils, ClipboardList, FileText, Clock, CheckCircle, Send, Upload, Image, FileBox, X } from "lucide-react";
+import { User, Utensils, ClipboardList, FileText, Clock, CheckCircle, Send, Upload, Image, FileBox, X, Settings } from "lucide-react";
 import ToothIcon from "@/components/tooth-icon";
 import jsPDF from "jspdf";
 
 export default function DentalOrderForm() {
   const { toast } = useToast();
+  const [, setLocation] = useLocation();
   const [selectedTeeth, setSelectedTeeth] = useState<Array<{ number: string; name: string; id: string }>>([]);
   const [toothConfigurations, setToothConfigurations] = useState<Record<string, any>>({});
   const [currentDateTime, setCurrentDateTime] = useState(new Date().toLocaleString('pt-BR'));
@@ -474,9 +476,20 @@ export default function DentalOrderForm() {
               <img src="/header-logo.png" alt="Logo" className="w-6 h-6" />
               <h1 className="text-xl font-semibold text-gray-900">Laboratório Odontológico</h1>
             </div>
-            <div className="flex items-center space-x-2 text-sm text-gray-600">
-              <Clock className="text-burgundy-500" size={16} />
-              <span>{currentDateTime}</span>
+            <div className="flex items-center gap-4">
+              <Button 
+                variant="outline"
+                size="sm"
+                onClick={() => setLocation("/admin/login")}
+                className="flex items-center gap-2"
+              >
+                <Settings size={16} />
+                Painel Administrativo
+              </Button>
+              <div className="flex items-center space-x-2 text-sm text-gray-600">
+                <Clock className="text-burgundy-500" size={16} />
+                <span>{currentDateTime}</span>
+              </div>
             </div>
           </div>
         </div>
