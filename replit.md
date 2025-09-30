@@ -12,13 +12,14 @@ This is a complete dental service order management system with two main parts:
 - **Access:** /admin/login
 
 ## Recent Changes (September 30, 2025)
-- **GitHub Import Completed**: Successfully imported and configured project from GitHub
-- **Database Driver Fix**: Switched from Neon serverless driver to standard PostgreSQL driver (pg) for Replit compatibility
-- **Database Setup**: PostgreSQL database provisioned and migrations applied successfully
+- **Fresh GitHub Import Setup**: Successfully imported and configured project from GitHub
+- **Dependencies Installed**: npm install completed successfully with all required packages
+- **Database Setup**: PostgreSQL database verified and migrations applied successfully with drizzle-kit push
 - **Admin User**: Default admin user created automatically on server startup (username: admin, password: admin123)
-- **Development Workflow**: Configured to run on port 5000 with Vite dev server and proper host settings
-- **Deployment**: Autoscale deployment configured with npm build and start scripts
+- **Development Workflow**: Configured "Server" workflow to run on port 5000 with npm run dev
+- **Deployment**: Autoscale deployment configured with build (npm run build) and run (npm start) commands
 - **Vite Configuration**: Already configured with allowedHosts: true and host 0.0.0.0 for Replit proxy support
+- **Application Verified**: Both client portal (/) and admin login (/admin/login) tested and working correctly
 
 ## Asset References
 - **"dente bordo"**: Refers to the logo image `/header-logo.png` (tooth icon used in the header)
