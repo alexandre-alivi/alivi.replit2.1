@@ -679,7 +679,7 @@ export default function DentalOrderForm() {
                           <p className="mb-2 text-sm text-gray-500">
                             <span className="font-semibold">Clique para enviar</span> ou arraste
                           </p>
-                          <p className="text-xs text-gray-500">STL, OBJ, PLY, ZIP (MAX. 50MB)</p>
+                          <p className="text-xs text-gray-500">STL, OBJ, PLY, ZIP (MAX. 200MB)</p>
                         </div>
                         <input
                           id="scanner-file-upload"
